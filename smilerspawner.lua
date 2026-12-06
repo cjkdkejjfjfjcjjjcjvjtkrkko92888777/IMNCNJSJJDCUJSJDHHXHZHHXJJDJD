@@ -271,7 +271,7 @@ sound.Looped = false
    sound:Play()
 end
 
-CustomGitSound("https://raw.githubusercontent.com/Voor-Pr00/Eye/refs/heads/main/DOORS-UNUSED-SOUNDTRACK-Stress%20(mp3cut.net).mp3", 1, "crucifix")
+CustomGitSound("https://github.com/cjkdkejjfjfjcjjjcjvjtkrkko92888777/IMNCNJSJJDCUJSJDHHXHZHHXJJDJD/raw/refs/heads/main/DOORS-UNUSED-SOUNDTRACK-Stress%20(mp3cut.net)%20(3).mp3", 1, "crucifix")
                     local v79 = {
     DefaultConfig = loadstring(game:HttpGet("https://raw.githubusercontent.com/cjkdkejjfjfjcjjjcjvjtkrkko92888777/IMNCNJSJJDCUJSJDHHXHZHHXJJDJD/refs/heads/main/DefaultConfig"))(),                                               Functions = loadstring(game:HttpGet("https://raw.githubusercontent.com/RegularVynixu/Utilities/main/Functions.lua"))()
                     }
