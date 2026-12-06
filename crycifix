@@ -1,3 +1,4 @@
+
 -- CRUCIFIX NORMAL SPAWN
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local bed
@@ -6,6 +7,52 @@ local GameSeed = ReplicatedStorage
 	:WaitForChild("GameSeed")
 
 local Seed = tonumber(GameSeed.Value) or 0
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+
+local player = Players.LocalPlayer
+
+local RIGHT_POSE = CFrame.Angles(math.rad(-90), math.rad(-15), 0)
+local LEFT_POSE = CFrame.new(-0.2, -0.3, -0.5) * CFrame.Angles(math.rad(-125), math.rad(25), math.rad(25))
+
+local bases = setmetatable({}, {__mode = "k"}) -- [motor mới] = C0 gốc
+
+local function apply(armName, shoulderName, pose)
+	local char = player.Character
+	local arm = char and char:FindFirstChild(armName)
+	local old = arm and arm:FindFirstChild(shoulderName)
+	if not old then return end
+
+	-- Motor mình đã tạo: chỉ cần giữ C0 đúng
+	if bases[old] then
+		old.C0 = bases[old] * pose
+		return
+	end
+
+	-- Motor gốc (mới spawn/respawn): tạo Motor6D mới thay thế
+	pcall(function()
+		local base = old.C0
+		local m = Instance.new("Motor6D")
+		m.Name = old.Name
+		m.Part0 = old.Part0
+		m.Part1 = old.Part1
+		m.C1 = old.C1
+		m.C0 = base * pose
+		bases[m] = base
+		old:Destroy()
+		m.Parent = arm
+	end)
+end
+
+local dkdk 
+
+local function stopPose()
+	RunService:UnbindFromRenderStep("ArmPoseRebuild")
+end
+
+-- Tắt pose (cần respawn để trả khớp gốc):
+-- RunService:UnbindFromRenderStep("ArmPoseRebuild")
 
 --// SYNC RANDOM
 local SyncState = Seed % 2147483647
@@ -86,8 +133,10 @@ coroutine.wrap(function()
                 local function vu81(_)
                     vu73.Name = "R_Arm"
                     vu74.Name = "L_Arm"
-                    vu73.RightShoulder.C1 = vu75 * CFrame.Angles(math.rad(- 90), math.rad(- 15), 0)
-                    vu74.LeftShoulder.C1 = vu76 * CFrame.new(- 0.2, - 0.3, - 0.5) * CFrame.Angles(math.rad(- 125), math.rad(25), math.rad(25))
+                                RunService:BindToRenderStep("ArmPoseRebuild", Enum.RenderPriority.Last.Value, function()
+	apply("RightUpperArm", "RightShoulder", RIGHT_POSE)
+	apply("LeftUpperArm", "LeftShoulder", LEFT_POSE)
+end)
                     local v77 = next
                     local v78, v79 = vu72:GetPlayingAnimationTracks()
                     while true do
@@ -107,8 +156,9 @@ coroutine.wrap(function()
                     game.Players.LocalPlayer:SetAttribute("Hidden", false)
                     vu73.Name = "RightUpperArm"
                     vu74.Name = "LeftUpperArm"
-                    vu73.RightShoulder.C1 = vu75
-                    vu74.LeftShoulder.C1 = vu76
+                    
+                    
+        stopPose()
                 end)
 require(game.Players.LocalPlayer.PlayerGui.MainUI.Initiator.Main_Game).caption("You grab the crucifix.", true)
 wait(3)
