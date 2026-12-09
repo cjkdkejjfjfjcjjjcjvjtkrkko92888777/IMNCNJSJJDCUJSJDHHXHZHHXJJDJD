@@ -277,7 +277,7 @@ CustomGitSound("https://github.com/cjkdkejjfjfjcjjjcjvjtkrkko92888777/IMNCNJSJJD
                     }
                     local v80 = game.Players.LocalPlayer.PlayerGui.MainUI.Initiator.Main_Game
                     require(v80).camShaker:ShakeOnce(200, 5, 0.1, 0.15)
-                    local v81 = v79.Functions.LoadCustomInstance("https://github.com/beanzjsjwj/doors-monsters-models/raw/refs/heads/main/pentagram.rbxm?raw=true")
+                    local v81 = v79.Functions.LoadCustomInstance("https://github.com/beanzjsjwj/doors-monsters-models/raw/refs/heads/main/pentafix.rbxm")
                     v81.Parent = game.Workspace
                     local v82 = game.Workspace.Smiler
                     if typeof(v81) == "Instance" and v81.ClassName == "Model" then
