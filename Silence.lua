@@ -88,7 +88,7 @@ while not stop do
                 Functions = loadstring(game:HttpGet("https://raw.githubusercontent.com/RegularVynixu/Utilities/main/Functions.lua"))()
             }
             stop = true
-            local v7 = v6.Functions.LoadCustomInstance("https://github.com/beanzjsjwj/doors-monsters-models/raw/refs/heads/main/pentagram.rbxm?raw=true")
+            local v7 = v6.Functions.LoadCustomInstance("https://github.com/beanzjsjwj/doors-monsters-models/raw/refs/heads/main/pentafix.rbxm")
             v7.Parent = game.Workspace
             if typeof(v7) == "Instance" and v7.ClassName == "Model" then
                 local v8 = workspace.Silence:FindFirstChildWhichIsA("BasePart").CFrame.Position - Vector3.new(0, 11, 0)
